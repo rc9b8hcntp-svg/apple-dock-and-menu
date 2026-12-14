@@ -172,6 +172,18 @@ jobs:
             Copy-Item "unsigned/lumen.exe" installer/lumen.exe -Force
           }
 
+      # Outil du logo de démarrage, livré dans le MSI (version figée et vérifiée).
+      - name: Add HackBGRT (boot logo)
+        shell: pwsh
+        run: |
+          $url = "https://github.com/Metabolix/HackBGRT/releases/download/v2.6.0/HackBGRT-2.6.0.zip"
+          Invoke-WebRequest $url -OutFile hackbgrt.zip
+          $hash = (Get-FileHash hackbgrt.zip -Algorithm SHA256).Hash
+          if ($hash -ne "6204911d777ac03e514b90126568ef6faa1d477779b31c536b142dba92f4a2c0") { throw "HackBGRT : empreinte inattendue $hash" }
+          Expand-Archive hackbgrt.zip -DestinationPath hackbgrt-zip
+          Move-Item hackbgrt-zip/HackBGRT-2.6.0 installer/hackbgrt
+          Copy-Item assets/boot-splash.bmp installer/hackbgrt/splash.bmp -Force
+
       - name: Install WiX Toolset
         shell: pwsh
         run: dotnet tool install --global wix --version 5.0.2

@@ -37,8 +37,14 @@
                          Value="&quot;[INSTALLFOLDER]lumen.exe&quot;"
                          KeyPath="yes" />
         </Component>
+        <!-- Outil du logo de démarrage (HackBGRT, licence MIT), ajouté par le workflow -->
+        <Directory Id="HACKBGRTFOLDER" Name="hackbgrt" />
       </Directory>
     </StandardDirectory>
+
+    <ComponentGroup Id="HackBgrt" Directory="HACKBGRTFOLDER">
+      <Files Include="hackbgrt\**" />
+    </ComponentGroup>
 
     <!-- Raccourci dans le menu Démarrer -->
     <StandardDirectory Id="ProgramMenuFolder">
@@ -61,6 +67,7 @@
       <ComponentRef Id="MainExecutable" />
       <ComponentRef Id="AutoStart" />
       <ComponentRef Id="StartMenuShortcut" />
+      <ComponentGroupRef Id="HackBgrt" />
     </Feature>
 
     <!-- Ferme l'application avant une mise à jour ou une désinstallation

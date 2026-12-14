@@ -16,6 +16,7 @@
 package main
 
 import (
+	"os"
 	"runtime"
 	"syscall"
 	"unsafe"
@@ -331,6 +332,13 @@ func wndProc(hwnd, message, wparam, lparam uintptr) uintptr {
 
 func main() {
 	runtime.LockOSThread()
+
+	// Copie lancée en administrateur pour changer le logo de démarrage de Windows.
+	if len(os.Args) > 2 && os.Args[1] == bootLogoArg {
+		pSetProcessDPIAw.Call()
+		bootLogoMain(os.Args[2])
+		return
+	}
 
 	// Une seule instance à la fois.
 	_, _, mutexErr := pCreateMutex.Call(0, 0, ptr(utf16("Local\\MenuWindowsSingleInstance")))
