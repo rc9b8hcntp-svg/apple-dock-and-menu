@@ -149,8 +149,8 @@ func paintBoot(hwnd uintptr) {
 	bmp, _, _ := pCreateCompatBmp.Call(hdc, uintptr(w), uintptr(h))
 	old, _, _ := pSelectObject.Call(mem, bmp)
 	fillColor(mem, rect{0, 0, w, h}, rgb(0, 0, 0))
-	drawBootLogo(mem, w/2, h/2-sc(30), boot.frame.Logo)
-	drawBootBar(mem, w/2, h/2+sc(76))
+	drawBootLogo(mem, w/2, h/2-sc(10), boot.frame.Logo) // au centre de l’écran
+	drawBootBar(mem, w/2, h/2+sc(90))
 	pBitBlt.Call(hdc, uintptr(b.Left), uintptr(b.Top), uintptr(w), uintptr(h), mem, 0, 0, srcCopy)
 	pSelectObject.Call(mem, old)
 	pDeleteObject.Call(bmp)
