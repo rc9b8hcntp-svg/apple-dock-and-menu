@@ -25,6 +25,7 @@ type Config struct {
 	Language   string // auto, fr, en
 	Hotkey     bool   // raccourcis clavier (Ctrl+Alt+M et Ctrl+Alt+L)
 	AutoUpdate bool   // cherche une mise à jour au démarrage (et toutes les quelques heures)
+	BootAnim   bool   // animation de démarrage façon Mac
 
 	// Apparence
 	Theme         string // auto, light, dark
@@ -86,6 +87,7 @@ func Default() Config {
 		Language:   "auto",
 		Hotkey:     true,
 		AutoUpdate: true,
+		BootAnim:   true,
 
 		Theme:      "dark",
 		Accent:     "blue",
@@ -153,6 +155,7 @@ func (c *Config) fields() []field {
 		{key: "language", s: &c.Language, opts: Languages},
 		{key: "hotkey", b: &c.Hotkey},
 		{key: "auto_update", b: &c.AutoUpdate},
+		{key: "boot_animation", b: &c.BootAnim},
 		{key: "theme", s: &c.Theme, opts: Themes},
 		{key: "accent", s: &c.Accent, opts: Accents},
 		{key: "bar_opacity", n: &c.BarOpacity, min: BarOpacityMin, max: BarOpacityMax},

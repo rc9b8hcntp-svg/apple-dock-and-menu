@@ -493,6 +493,9 @@ func positionBar(hwnd uintptr) {
 	pSetWindowPos.Call(hwnd, ^uintptr(0), /*HWND_TOPMOST*/
 		uintptr(abd.Rc.Left), uintptr(abd.Rc.Top), uintptr(abd.Rc.Right-abd.Rc.Left), uintptr(barH),
 		swpNoActivate|swpShowWindow)
+	if bootSlide() > 0 { // animation de démarrage : la barre n'est pas encore entrée
+		barPlaceSlid()
+	}
 }
 
 func registerAppBar(hwnd uintptr) {

@@ -476,12 +476,13 @@ func dockPaint() {
 	dockLay = dockgfx.Compute(dockParams, dockItems, we, he, dockMouse, dockStrength)
 	dockBackdropUpdate(false)
 	dockgfx.RenderStyled(dib.bits, int(dockW), int(dockH), dockParams, dockItems, dockLay, 2, dockStyle())
-	if dockSlide > 0.001 { // masquage automatique : le contenu glisse vers le bas
+	// Masquage automatique ou animation de démarrage : le contenu glisse vers le bord.
+	if slide := max(dockSlide, bootSlide()); slide > 0.001 {
 		thick := dockH
 		if dockOrient() != dockgfx.Bottom {
 			thick = dockW
 		}
-		shiftBuffer(dib.bits, int(dockW), int(dockH), dockOrient(), int(dockSlide*float64(thick)+0.5))
+		shiftBuffer(dib.bits, int(dockW), int(dockH), dockOrient(), int(slide*float64(thick)+0.5))
 	}
 
 	pos := point{dockX, dockY}

@@ -32,7 +32,7 @@ func barPlaceSlid() {
 		return
 	}
 	sw, _, _ := pGetSystemMetrics.Call(smCxScreen)
-	y := -int32(barAuto.slide*float64(barH) + 0.5)
+	y := -int32(max(barAuto.slide, bootSlide())*float64(barH) + 0.5)
 	pSetWindowPos.Call(barHwnd, ^uintptr(0), 0, uintptr(y), sw, uintptr(barH), swpNoActivate|swpShowWindow)
 }
 

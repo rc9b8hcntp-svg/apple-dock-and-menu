@@ -27,6 +27,9 @@ func dockBackdropUpdate(force bool) bool {
 		dockBD.bits = nil
 		return false
 	}
+	if bootCovering() { // on capterait l'écran noir du démarrage : on garde l'image d'avant
+		return false
+	}
 	moved := dockBD.x != dockX || dockBD.y != dockY || dockBD.w != dockW || dockBD.h != dockH
 	if !force && !moved && time.Since(dockBD.at) < 700*time.Millisecond {
 		return false

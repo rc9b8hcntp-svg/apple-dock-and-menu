@@ -30,7 +30,7 @@ func barBlurFree() {
 
 // barBlurCompose refait l'image floutée ; renvoie true si elle a changé.
 func barBlurCompose(w, h int32) bool {
-	if barHwnd == 0 || w <= 0 || h <= 0 {
+	if barHwnd == 0 || w <= 0 || h <= 0 || bootCovering() {
 		return false
 	}
 	var wr rect

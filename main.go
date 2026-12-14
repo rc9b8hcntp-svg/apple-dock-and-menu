@@ -219,6 +219,7 @@ func wndProc(hwnd, message, wparam, lparam uintptr) uintptr {
 		return 0
 
 	case wmHotkey:
+		bootFinish() // un raccourci passe l'animation de démarrage
 		barRevealNow()
 		if wparam == 2 { // Ctrl+Alt+L : Launchpad
 			closeSpotlight(false)
@@ -280,6 +281,9 @@ func wndProc(hwnd, message, wparam, lparam uintptr) uintptr {
 		case abnPosChg:
 			positionBar(hwnd)
 		case abnFullScr:
+			if bootCovering() { // l'écran de démarrage n'est pas une application en plein écran
+				return 0
+			}
 			// Une application passe en plein écran : la barre s'efface derrière.
 			if lparam != 0 {
 				pSetWindowPos.Call(hwnd, 1 /*HWND_BOTTOM*/, 0, 0, 0, 0, swpNoMove|swpNoSize|swpNoActivate)
@@ -300,6 +304,7 @@ func wndProc(hwnd, message, wparam, lparam uintptr) uintptr {
 
 	case wmDestroy:
 		pKillTimer.Call(hwnd, 1)
+		bootFinish()
 		shutdownDock()
 		capCloseAll()
 		closeLaunchpad(false)
@@ -389,6 +394,7 @@ func main() {
 	hotTimerSync()
 	capSync()
 	updateStartup()
+	bootStart() // animation de démarrage façon Mac
 
 	var m msg
 	for {

@@ -300,6 +300,7 @@ func buildPages() {
 		{tr("Général", "General"), []sRow{
 			rChoice(tr("Langue", "Language"), &cfg.Language, config.Languages, []string{auto, "Français", "English"}),
 			rToggleF(tr("Lancer à l’ouverture de session", "Open at login"), autostartEnabled, setAutostart),
+			rToggle(tr("Animation de démarrage (comme sur Mac)", "Startup animation (like a Mac)"), &cfg.BootAnim),
 			rToggle(tr("Raccourcis clavier (Ctrl+Alt+M, L, Espace et Échap)", "Keyboard shortcuts (Ctrl+Alt+M, L, Space and Esc)"), &cfg.Hotkey),
 			rToggle(tr("Sélecteur d’applications (Alt+Tab façon Cmd+Tab)", "App switcher (Alt+Tab like Cmd+Tab)"), &cfg.AppSwitcher),
 			rHeader(tr("Icônes et réglages", "Icons and settings")),
